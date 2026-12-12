@@ -16,7 +16,8 @@
 | tests/public.spec.js | 發布後才執行的公開網址測試 | 否 |
 | playwright.config.js | 本機測試設定 | 否 |
 | playwright.public.config.js | 公開網址測試設定，不啟動本機伺服器 | 否 |
-| docs/spectra/changes/plan-intro-site/ | 提案、設計、任務、英文規格與驗證紀錄 | 否 |
+| docs/spectra/changes/archive/2026-12-13-plan-intro-site/ | 已封存的提案、設計、任務、英文規格與驗證紀錄 | 否 |
+| docs/spectra/specs/static-product-intro/spec.md | 封存後套用的正式規格 | 否 |
 | docs/evidence/ | 既有測試結果截圖與原始輸出，供課堂繳交檢查 | 否 |
 
 ## 先看網站
@@ -63,7 +64,7 @@ $env:PYTHON_EXECUTABLE = "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe
 
 本次實際驗證環境使用 Node 24.22.3、Python 3.14.7、Playwright 1.66.0；因該執行環境沒有 npm 命令，使用已比對官方 integrity 的本機 npm 12.2.3（.tools/npm/package/bin/npm-cli.js）。這些本機工具與輸出均未放入 deploy/。
 
-結果與先失敗再通過的證據摘要：docs/spectra/changes/plan-intro-site/verification.md。HTML 測試報告在 playwright-report/index.html，可用 npm run test:report 開啟。原始測試暫存不納入公開目錄或 Git 提交。
+結果與先失敗再通過的證據摘要：[驗證紀錄](docs/spectra/changes/archive/2026-12-13-plan-intro-site/verification.md)。HTML 測試報告在 playwright-report/index.html，可用 npm run test:report 開啟。原始測試暫存不納入公開目錄或 Git 提交。
 
 固定文案、色票、間距、圓角與焦點外觀採內容審閱及人工驗收，不用只鎖住文字或 CSS 的測試代替觀察。Pages 公開測試已另行執行並通過 1 項；本機結果與公開結果分別記錄。
 
@@ -93,15 +94,16 @@ $env:PYTHON_EXECUTABLE = "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe
 
 ## 繳交紀錄
 
-- 規格與任務：13／13 已完成，進度與驗收證據見 tasks.md 及 verification.md。
+- 規格與任務：13／13 已完成，詳見[已封存任務](docs/spectra/changes/archive/2026-12-13-plan-intro-site/tasks.md)、[驗收證據](docs/spectra/changes/archive/2026-12-13-plan-intro-site/verification.md)與[正式規格](docs/spectra/specs/static-product-intro/spec.md)。
 - 本機測試：16 個通過；詳細命令、環境與結果來源見 verification.md。
 - 測試截圖：[本機 16 項通過報告](docs/evidence/local-tests.png)；由既有 Playwright HTML 報告實際擷取，未重製終端機畫面。
 - 原始測試輸出：[先失敗的 3 個互動案例](docs/evidence/red-tests.txt)、[本機 16 項通過](docs/evidence/local-tests.txt)、[Pages 公開測試通過](docs/evidence/pages-public-tests.txt)。
 - 使用者本機驗收：已回覆可繼續；未另提供逐項操作紀錄或新的驗收截圖，詳見 verification.md。
-- 發布前查核：已完成規格對照、程式品質與安全內容查核；全案最後核對的範圍及證據見 verification.md，封存另依 Spectra 流程處理。
+- 發布前查核：已完成規格對照、程式品質與安全內容查核；全案最後核對的範圍及證據見[已封存驗證紀錄](docs/spectra/changes/archive/2026-12-13-plan-intro-site/verification.md)。
 - 課堂 Pages 公開網址：[單然有 Plan](https://danran-plan-site.pages.dev/)；公開自動測試 1 項通過，使用者已確認自己的無痕視窗及真實手機操作正常。
 - 先前的 Workers 網址：[初次 Workers 部署](https://danran-plan-site.ouo-ccc-a.workers.dev/)；保留部署過程紀錄，課堂繳交使用上方 Pages 網址。
 - 200 字反思：使用者已回覆「反思 OK」，採用下方內容作為定稿，任務 4.3 已完成。
+- Spectra 封存：已完成，新增 7 項正式需求，沒有清理警告；[封存文件](docs/spectra/changes/archive/2026-12-13-plan-intro-site/)。
 - GitHub 儲存庫：[ouoccca-dotcom/plan-static-site](https://github.com/ouoccca-dotcom/plan-static-site)。
 - 已推送的網站實作版本：[af1eb0e](https://github.com/ouoccca-dotcom/plan-static-site/commit/af1eb0e8cc45c2165488379648c2bc71546bac4e)；已核對遠端 main 與本機的完整提交識別相同。
 
