@@ -113,7 +113,7 @@ tests/public.spec.js 對應公開網址情境，使用 npm run test:public 與 P
 - 任務 3.3：使用者回覆可繼續，已勾選；未另提供逐項操作紀錄或新的驗收截圖，證據限制見上節。
 - 任務 4.2：使用者已依講義發布 Pages，並提供 https://danran-plan-site.pages.dev/；代理公開自動測試 1 項通過，使用者回覆「無痕和手機都正常」，發布及人工驗收已完成。
 - 任務 4.3：README.md 的約 200 字反思已由使用者回覆「反思 OK」確認採用，已完成。
-- 任務 4.4：最終 Git 提交與推送，尚未執行。
+- 任務 4.4：51 個已確認檔案已建立提交 af1eb0e，使用者於自己的 PowerShell 成功推送，代理已核對遠端 main 相同；提交與推送已完成。
 
 ## 4.2 第一階段紀錄：Workers 部署與測試
 
@@ -156,3 +156,45 @@ tests/public.spec.js 對應公開網址情境，使用 npm run test:public 與 P
 - docs/evidence/local-tests.png 由既有 playwright-report/index.html 透過瀏覽器實際擷取，並檢視確認 All 16、Passed 16、Failed 0、Flaky 0、Skipped 0、11.9s，與 prepublish-tests.txt 對應。這是自動測試報告截圖，不是使用者無痕或真實手機操作的截圖。
 - 此次初版候選範圍包含網站、測試設定、規格、驗收紀錄、上述繳交證據，以及本獨立專案產生的 Spectra 設定與工具說明。過往任務的 source tracking 目前僅記錄 README.md；其他初版檔案需在完整提交方案中明列，經使用者同意後才納入，不能假稱已有任務來源追蹤。
 - Git index 為空，只有起始空白提交；尚未暫存、建立網站提交或推送。提交方案另置於本機審閱檔，不納入網站公開資產。任務 4.4 保持未完成，等待提交方案確認與新的 GitHub 遠端資訊。
+
+## 4.4 提交及推送完成
+
+- 使用者閱讀包含 51 個檔案完整內容、來源追蹤限制及提交訊息的方案後，明確回覆「提交 OK」。依核准方案建立提交 af1eb0e8cc45c2165488379648c2bc71546bac4e，父版本為 c0c29d6abfe6bc41f155664f60e1cb0172231f44。
+- 提交後已逐檔核對 51 個 Git blob、模式、完整訊息、父版本、差異路徑及 index，均與核准內容相同；工作目錄乾淨，暫存檔清理無錯誤。
+- 使用者指定遠端 https://github.com/ouoccca-dotcom/plan-static-site.git 。代理環境的 credential helper 無法完成驗證，未宣稱該次推送成功，也未修改網站或全域登入設定。
+- 使用者依指引於自己的 PowerShell 執行 git push -u origin main，截圖顯示 main -> main，並成功設定 origin/main 追蹤；GitHub 畫面顯示實際提交 af1eb0e 與專案檔案。
+- 代理再以停用 credential helper 的公開唯讀 git ls-remote 核對 refs/heads/main，取得 af1eb0e8cc45c2165488379648c2bc71546bac4e，與本機 HEAD 相同。任務 4.4 的提交、遠端網址及推送證據均已具備。
+- README.md 已補上儲存庫及實作版本連結，修正網址被後接中文標點誤納入連結的格式，並移除已過期的「公開測試尚未執行」文字。此次僅更新三份完成紀錄，不修改網站、測試或套件設定；文件更新的後續提交將另按確認流程處理。
+
+## 全案 spectra-verify 核對結果
+
+結論：13／13 任務已有實際完成證據；七項新增 Requirement 均有對應實作。在下述已檢視證據範圍內，未發現尚待修正的 Critical 或規格偏離。網站內容、測試、設定與既有通過紀錄的指紋相符；本次只有 README.md、tasks.md、verification.md 三份文件更新。
+
+### 範圍與證據強度
+
+- 本次 CLI 範圍快照 fc67845743a4b6e6f84b9e40bbf1ea9914d39e66，base=c0c29d6、HEAD=af1eb0e，status=resolved；產生報告前以相同 change/base 執行 --check-snapshot 確認 current。
+- 當前 touched tracking 只包含 README.md，不能把此 CLI 快照當成完整實作來源紀錄。實作核對另沿用先前使用者明確核准的完整初版快照 09e79a29303d967b8a8d474e399cf6b733aee01f：51 個已提交 Git blob 全部與該方案相符；除上述三份文件外的 48 個目前檔案 SHA-256 亦相符，並已檢視本次規格、相關原始碼與測試斷言。
+- 保留原有限制：空白比較版本在實作後才建立，缺少早期逐任務來源追蹤，不能補造當時的提交或作者歸屬。已核准初版完整內容及目前提交的可追蹤性不受影響；後續封存應保留本限制與實作版本連結。
+
+### Requirement 與實作、情境、執行結果
+
+| Requirement | 實作位置 | 測試情境與範例 | 執行結果 |
+| --- | --- | --- | --- |
+| Public brand and product introduction | deploy/index.html:17、34、60、67、118、127 | Navigate to the order demonstration 由 intro-content-and-anchor 斷言頁內定位；Read the introduction 固定文案依 test-scope 排除自動文字斷言，採內容審閱及使用者確認 | passed-prior：本機測試與人工確認；固定文案排除理由見 tasks.md |
+| Fictional demonstration orders | deploy/index.html:93 四張固定卡片，欄位與 design 資料表相符 | Inspect the initial sample data 由 orders-initial-and-reload 與 no-javascript-keeps-content-and-native-faq 檢查 | passed-prior：本機測試；固定欄位另經內容審閱 |
+| Filter orders by production status | deploy/script.js:9、deploy/index.html:83 | Switch between status filters、Restore all orders after filtering；Fixed filtering outcomes 的全部五列均以指定 DEMO 代碼斷言，含隱藏與選取狀態及恢復順序 | passed-prior：本機四種狀態、恢復全部、重載與無效值情境 |
+| Expand and collapse FAQs | deploy/index.html:131 原生 details/summary，初始無 open | Toggle an answer with a pointer、Keep multiple answers expanded；faq-pointer-and-independent 斷言答案可見性與多題獨立開關 | passed-prior：本機測試與使用者公開驗收 |
+| Keyboard operation | deploy/index.html:23、83、132 原生可聚焦控制項；deploy/styles.css:21 焦點樣式 | Filter using the keyboard、Toggle a FAQ using the keyboard；keyboard-filter-and-faq 分別以 Tab、Enter、Space 觀察狀態改變 | passed-prior：本機鍵盤測試；焦點外觀依既有人工確認 |
+| Responsive reading and warm brown visual identity | deploy/styles.css:1 色票、154 手機排列、200 減少動態效果 | Use the complete page on mobile and desktop；375px、1280px 檢查溢出並操作篩選與 FAQ；完整外觀另採畫面檢視及使用者確認 | passed-prior：本機兩種寬度及既有畫面證據；使用者確認真實手機正常 |
+| Standalone public static assets | deploy/index.html:9 相對資產；deploy 三檔及無網路／儲存操作的 script.js | Inspect the upload directory、Open the public deployment；前者檢查公開三檔白名單，後者實際讀取 Pages 的資產並操作篩選與 FAQ | passed-prior：本機白名單與 Pages 公開測試；使用者確認自己的無痕視窗及真實手機正常 |
+
+### 執行狀態與限制
+
+- passed-prior（本機）：設定 PLAYWRIGHT_BROWSERS_PATH、PYTHON_EXECUTABLE 後執行 node .tools/npm/package/bin/npm-cli.js test，16 passed、11.9s；來源為 docs/evidence/local-tests.txt 與實際報告截圖。測試相關十個原始碼／設定檔 SHA-256 均與 prepublish-sha256.txt 相符，目前 Node v24.22.3、Playwright 1.66.0 與紀錄一致。
+- passed-prior（公開）：PUBLIC_SITE_URL=https://danran-plan-site.pages.dev/，執行 node .tools/npm/package/bin/npm-cli.js run test:public -- --reporter=line --trace=off，1 passed、2.0s；來源為 docs/evidence/pages-public-tests.txt。未修改公開頁、測試或設定，保留它為先前通過的結果，不改稱本次重新執行。
+- passed-current（版本）：本次公開唯讀 git ls-remote 確認 origin/main=af1eb0e8cc45c2165488379648c2bc71546bac4e；使用者的 PowerShell 成功推送截圖及 GitHub 畫面提供交叉證據。
+- 人工確認：使用者先回覆本機「可以了，繼續」，後明確回覆「無痕和手機都正常」及「反思 OK」；未提供逐項本機操作或公開手機畫面截圖的限制維持記載，不補造證據。
+- 覆蓋分類：12 個情境／範例已檢視測試 THEN 斷言；1 個固定內容情境有 test-scope 排除理由；未覆蓋缺口為 0。測試覆蓋與實際執行結果分別記錄，不以標記代替通過結果。
+- not-run：本次未重跑相同的本機與公開瀏覽器測試，因僅文件更新且相關身分一致；未執行套件弱點資料庫掃描，不宣稱全面安全保證。
+- 設計核對：保留原生 HTML／CSS／JavaScript、固定四筆資料、不保存篩選、原生 FAQ、公開三檔與獨立於 Django 的界線；未觀察到設計偏離。先前程式品質與安全查核沿用同一實作身分的紀錄。
+- 全案已具備供封存審閱的證據。尚未執行 archive；封存需另依完整預覽與確認流程進行，不以此文件作為已封存的標記。

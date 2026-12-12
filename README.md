@@ -27,7 +27,7 @@
 python -m http.server 4173 --bind 127.0.0.1 --directory deploy
 ```
 
-然後開啟 http://127.0.0.1:4173/。結束時在該終端機按 Ctrl + C。
+然後開啟 [本機預覽](http://127.0.0.1:4173/)。結束時在該終端機按 Ctrl + C。
 
 如果這台 Windows 的 python 捷徑無法啟動，已驗證存在的 Python 安裝可這樣使用：
 
@@ -65,7 +65,7 @@ $env:PYTHON_EXECUTABLE = "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe
 
 結果與先失敗再通過的證據摘要：docs/spectra/changes/plan-intro-site/verification.md。HTML 測試報告在 playwright-report/index.html，可用 npm run test:report 開啟。原始測試暫存不納入公開目錄或 Git 提交。
 
-固定文案、色票、間距、圓角與焦點外觀採內容審閱及人工驗收，不用只鎖住文字或 CSS 的測試代替觀察。公開測試有原始碼但尚未執行，不能把本機通過當成公開上線通過。
+固定文案、色票、間距、圓角與焦點外觀採內容審閱及人工驗收，不用只鎖住文字或 CSS 的測試代替觀察。Pages 公開測試已另行執行並通過 1 項；本機結果與公開結果分別記錄。
 
 ## 自己驗收一次（Spectra 任務 3.3）
 
@@ -80,7 +80,7 @@ $env:PYTHON_EXECUTABLE = "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe
 
 ## 發布到 Cloudflare Pages（後續任務 4.2）
 
-已依老師講義完成 Pages Direct Upload，公開網址為 **https://danran-plan-site.pages.dev/**，該網址的公開自動測試 1 項通過。使用者已回覆「無痕和手機都正常」，任務 4.2 的發布與人工驗收均已完成。以下保留 Pages 的操作方式供之後更新參考：
+已依老師講義完成 Pages Direct Upload，公開網址為 [單然有 Plan](https://danran-plan-site.pages.dev/)，該網址的公開自動測試 1 項通過。使用者已回覆「無痕和手機都正常」，任務 4.2 的發布與人工驗收均已完成。以下保留 Pages 的操作方式供之後更新參考：
 
 1. 檢查 deploy/ 只有 index.html、styles.css、script.js。
 2. 在 Cloudflare 的 Workers & Pages 建立 Direct Upload 專案，上傳 deploy/ 的公開檔案。
@@ -93,16 +93,17 @@ $env:PYTHON_EXECUTABLE = "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe
 
 ## 繳交紀錄
 
-- 規格與任務：已建立，進度以 tasks.md 為準。
+- 規格與任務：13／13 已完成，進度與驗收證據見 tasks.md 及 verification.md。
 - 本機測試：16 個通過；詳細命令、環境與結果來源見 verification.md。
 - 測試截圖：[本機 16 項通過報告](docs/evidence/local-tests.png)；由既有 Playwright HTML 報告實際擷取，未重製終端機畫面。
 - 原始測試輸出：[先失敗的 3 個互動案例](docs/evidence/red-tests.txt)、[本機 16 項通過](docs/evidence/local-tests.txt)、[Pages 公開測試通過](docs/evidence/pages-public-tests.txt)。
 - 使用者本機驗收：已回覆可繼續；未另提供逐項操作紀錄或新的驗收截圖，詳見 verification.md。
-- 發布前查核：已完成規格對照、程式品質與安全內容查核；審閱範圍及限制見 verification.md。正式全案驗收於後續任務完成後進行。
-- 課堂 Pages 公開網址：https://danran-plan-site.pages.dev/；公開自動測試 1 項通過，使用者已確認自己的無痕視窗及真實手機操作正常。
-- 先前的 Workers 網址：https://danran-plan-site.ouo-ccc-a.workers.dev/；保留部署過程紀錄，課堂繳交使用上方 Pages 網址。
+- 發布前查核：已完成規格對照、程式品質與安全內容查核；全案最後核對的範圍及證據見 verification.md，封存另依 Spectra 流程處理。
+- 課堂 Pages 公開網址：[單然有 Plan](https://danran-plan-site.pages.dev/)；公開自動測試 1 項通過，使用者已確認自己的無痕視窗及真實手機操作正常。
+- 先前的 Workers 網址：[初次 Workers 部署](https://danran-plan-site.ouo-ccc-a.workers.dev/)；保留部署過程紀錄，課堂繳交使用上方 Pages 網址。
 - 200 字反思：使用者已回覆「反思 OK」，採用下方內容作為定稿，任務 4.3 已完成。
-- 最終 repository 與 commit：待任務 4.4 審閱並完成提交推送後記錄。
+- GitHub 儲存庫：[ouoccca-dotcom/plan-static-site](https://github.com/ouoccca-dotcom/plan-static-site)。
+- 已推送的網站實作版本：[af1eb0e](https://github.com/ouoccca-dotcom/plan-static-site/commit/af1eb0e8cc45c2165488379648c2bc71546bac4e)；已核對遠端 main 與本機的完整提交識別相同。
 
 ## 200 字反思
 
