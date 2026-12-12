@@ -1,0 +1,25 @@
+npm notice run plan-static-site@1.0.0 test
+npm notice run playwright test
+
+Running 16 tests using 1 worker
+
+(node:19464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\intro.spec.js:27:1 › intro-content-and-anchor (933ms)
+  ok  2 tests\intro.spec.js:34:1 › orders-initial-and-reload (580ms)
+  ok  3 tests\intro.spec.js:45:3 › orders-filter-each-status [pending] (656ms)
+  ok  4 tests\intro.spec.js:45:3 › orders-filter-each-status [making] (597ms)
+  ok  5 tests\intro.spec.js:45:3 › orders-filter-each-status [completed] (594ms)
+  ok  6 tests\intro.spec.js:45:3 › orders-filter-each-status [delivered] (476ms)
+  ok  7 tests\intro.spec.js:60:1 › orders-restore-all (563ms)
+  ok  8 tests\intro.spec.js:73:1 › faq-pointer-and-independent (578ms)
+  ok  9 tests\intro.spec.js:92:3 › keyboard-filter-and-faq [Enter] (737ms)
+  ok 10 tests\intro.spec.js:92:3 › keyboard-filter-and-faq [Space] (887ms)
+  ok 11 tests\intro.spec.js:110:3 › responsive-content-and-controls [375] (511ms)
+  ok 12 tests\intro.spec.js:110:3 › responsive-content-and-controls [1280] (473ms)
+  ok 13 tests\intro.spec.js:126:1 › invalid-filter-preserves-current-state (469ms)
+  ok 14 tests\intro.spec.js:138:1 › no-javascript-keeps-content-and-native-faq (827ms)
+  ok 15 tests\intro.spec.js:152:1 › local-assets-and-interactions-have-no-runtime-or-network-errors (497ms)
+  ok 16 tests\intro.spec.js:167:1 › upload-directory-contains-only-public-assets (356ms)
+
+  16 passed (11.9s)

@@ -1,0 +1,13 @@
+# Spectra app data
+.spectra/
+
+# Local development and browser-test output
+node_modules/
+playwright-report/
+test-results/
+.tools/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example

@@ -1,0 +1,15 @@
+{
+  "name": "plan-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "單然有 Plan：第八週靜態網站練習",
+  "scripts": {
+    "test": "playwright test",
+    "test:public": "playwright test --config=playwright.public.config.js",
+    "test:report": "playwright show-report",
+    "preview": "python -m http.server 4173 --bind 127.0.0.1 --directory deploy"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
